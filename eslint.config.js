@@ -12,12 +12,17 @@ export default tseslint.config([
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
-      reactHooks.configs['recommended-latest'],
+      reactHooks.configs.flat['recommended-latest'],
       reactRefresh.configs.vite,
     ],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+  },
+  {
+    // Icon paths and the social list are exported next to their components on purpose.
+    files: ['src/shared/{Icons,Socials}.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
   },
 ])

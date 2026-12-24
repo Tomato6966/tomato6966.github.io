@@ -1,0 +1,324 @@
+/* Theme tokens and the few shared building blocks. Colours come from the theme variables. */
+:root {
+    /* Peach, the default: matches the theme store so nothing flashes before it loads. */
+    color-scheme: dark;
+    --background: #1a120e;
+    --server-sidebar: #160f0c;
+    --card-background: #261b15;
+    --text-color: #ffffff;
+    --text-secondary: #eab8a9;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --primary-button: #d38573;
+    --primary-button-hover: #c07463;
+    --on-primary: #ffffff;
+    --ghost-button: #32231c;
+    --ghost-button-hover: #3f2d24;
+    --accent: #d38573;
+    --accent-2: #e2b0a4;
+    --radius-card: 1.5rem;
+    --radius-button: 9999px;
+}
+[data-theme-style="pill"] {
+    --radius-card: 1.5rem;
+    --radius-button: 9999px;
+}
+[data-theme-style="default"] {
+    --radius-card: 1rem;
+    --radius-button: 0.5rem;
+}
+[data-theme-style="sharp"] {
+    --radius-card: 6px;
+    --radius-button: 4px;
+}
+
+@theme inline {
+    --color-bg: var(--background);
+    --color-card: var(--card-background);
+    --color-fg: var(--text-color);
+    --color-mute: var(--text-secondary);
+    --color-edge: var(--border-color);
+    --color-accent: var(--accent);
+    --color-primary: var(--primary-button);
+    --color-ghost: var(--ghost-button);
+}
+
+@layer base {
+    html {
+        background: var(--background);
+        color: var(--text-color);
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+    }
+    body {
+        margin: 0;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+    dialog::backdrop {
+        background: rgb(0 0 0 / 0.6);
+        backdrop-filter: blur(4px);
+    }
+}
+
+@layer components {
+    .wrap {
+        width: min(72rem, 100% - 2rem);
+        margin-inline: auto;
+    }
+    .card {
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-card);
+        background: color-mix(in srgb, var(--card-background) 84%, transparent);
+        backdrop-filter: blur(10px);
+    }
+    .lift {
+        transition:
+            border-color 0.25s,
+            background-color 0.25s;
+    }
+    .lift:hover {
+        border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    /* The framed column: hairlines run edge to edge and meet the frame in small squares. */
+    .frame {
+        width: min(72rem, 100% - 2rem);
+        margin-inline: auto;
+        border-inline: 1px solid var(--border-color);
+    }
+    .sec {
+        position: relative;
+        padding-bottom: 3rem;
+    }
+    .sec::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 100vw;
+        height: 1px;
+        translate: -50% 0;
+        background: var(--border-color);
+    }
+    .sec::after {
+        content: "";
+        position: absolute;
+        top: -3px;
+        inset-inline: -4px;
+        height: 7px;
+        pointer-events: none;
+        background:
+            linear-gradient(var(--accent), var(--accent)) left / 7px 7px no-repeat,
+            linear-gradient(var(--accent), var(--accent)) right / 7px 7px no-repeat;
+    }
+    .pad {
+        padding-inline: clamp(1rem, 3.5vw, 2.75rem);
+    }
+    /* Cells share one hairline, drawn by the grid showing through the gaps. */
+    .cells {
+        gap: 1px;
+        border-block: 1px solid var(--border-color);
+        background: var(--border-color);
+    }
+    .cells > * {
+        background: var(--background);
+    }
+    .cell-link {
+        transition: background-color 0.25s;
+    }
+    .cell-link:hover {
+        background: color-mix(in srgb, var(--accent) 9%, var(--background));
+    }
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: var(--radius-button);
+        border: 1px solid transparent;
+        padding: 0.65rem 1.15rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+            background-color 0.2s,
+            transform 0.2s;
+    }
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+    .btn-primary {
+        background: var(--primary-button);
+        color: var(--on-primary);
+    }
+    .btn-primary:hover {
+        background: var(--primary-button-hover);
+    }
+    .btn-ghost {
+        background: var(--ghost-button);
+        border-color: var(--border-color);
+    }
+    .btn-ghost:hover {
+        background: var(--ghost-button-hover);
+    }
+    .social {
+        min-width: 2.75rem;
+        padding-inline: 0.8rem;
+        font-size: 1.05rem;
+    }
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-button);
+        padding: 0.2rem 0.65rem;
+        font-size: 0.72rem;
+        color: var(--text-secondary);
+    }
+    .eyebrow {
+        color: var(--accent);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+    .title {
+        margin-top: 0.5rem;
+        font-size: clamp(2rem, 4.8vw, 3.25rem);
+        font-weight: 500;
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+    }
+    .gradient-text {
+        background: linear-gradient(100deg, var(--accent), var(--accent-2), var(--accent));
+        background-size: 200% 100%;
+        background-clip: text;
+        color: transparent;
+        animation: sheen 7s linear infinite;
+    }
+    .switch {
+        appearance: none;
+        width: 2.25rem;
+        height: 1.25rem;
+        border-radius: 999px;
+        background: var(--ghost-button-hover);
+        cursor: pointer;
+        position: relative;
+    }
+    .switch::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 0.875rem;
+        height: 0.875rem;
+        border-radius: 999px;
+        background: #fff;
+        transition: transform 0.2s;
+    }
+    .switch:checked {
+        background: var(--primary-button);
+    }
+    .switch:checked::after {
+        transform: translateX(1rem);
+    }
+}
+
+@keyframes sheen {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Sections rise into view where the browser can tie animation to scrolling. */
+@supports (animation-timeline: view()) {
+    .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 260px;
+    }
+    @keyframes reveal {
+        from {
+            opacity: 0.15;
+            translate: 0 28px;
+        }
+    }
+}
+
+[data-theme-group="secret-rainbow"] .gradient-text {
+    background-image: linear-gradient(90deg, #ff0055, #ff5500, #ffcc00, #00ff66, #00ccff, #9900ff, #ff0055);
+}
+[data-theme-group="secret-fusion"] .gradient-text {
+    background-image: linear-gradient(100deg, #5865f2, #a82e8f, #dc2626, #a82e8f, #5865f2);
+}
+[data-theme-group="secret-rainbow"] .btn-primary,
+[data-theme-group="secret-fusion"] .btn-primary {
+    background-image: linear-gradient(100deg, #5865f2, #a82e8f, #dc2626);
+    color: #fff;
+}
+
+[data-animation="off"] *,
+[data-animation="off"] *::before,
+[data-animation="off"] *::after {
+    animation-play-state: paused !important;
+}
+[data-animation="off"] .reveal {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Three little bars while the radio plays. */
+.eq {
+    display: inline-flex;
+    height: 1em;
+    align-items: flex-end;
+    gap: 2px;
+}
+.eq i {
+    width: 3px;
+    height: 100%;
+    border-radius: 1px;
+    background: var(--accent);
+    transform-origin: bottom;
+    animation: eq 0.9s ease-in-out infinite;
+}
+.eq i:nth-child(2) {
+    animation-delay: -0.6s;
+}
+.eq i:nth-child(3) {
+    animation-delay: -0.3s;
+}
+@keyframes eq {
+    0%,
+    100% {
+        transform: scaleY(0.3);
+    }
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+/* iPhones zoom the page when a field with smaller text is focused. */
+@media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}

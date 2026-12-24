@@ -1,14 +1,36 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E%3Ccircle cx='12' cy='12' r='6' /%3E%3Ccircle cx='12' cy='12' r='2' /%3E%3C/svg%3E" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Project Showcase</title>
-     <link href="/src/style.css" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Chrissy (Tomato6966) · Developer</title>
+        <meta name="description" content="Chrissy, fullstack developer from Vienna: Discord bots, lavalink-client, finance tools and more open source." />
+        <meta name="theme-color" content="#1a120e" />
+        <link rel="canonical" href="https://tomato6966.github.io/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Chrissy (Tomato6966) · Developer" />
+        <meta property="og:description" content="Discord bots, audio infrastructure, finance tools and more open source." />
+        <meta property="og:url" content="https://tomato6966.github.io/" />
+        <meta property="og:image" content="https://tomato6966.github.io/og.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <script>
+            try {
+                const t = JSON.parse(localStorage.getItem("chrissy-theme-css"));
+                for (const k in t.attributes) document.documentElement.setAttribute(k, t.attributes[k]);
+                for (const k in t.vars) document.documentElement.style.setProperty(k, t.vars[k]);
+                document.documentElement.style.colorScheme = t.scheme;
+            } catch {}
+        </script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <noscript>
+            <p style="padding: 2rem">
+                This page needs JavaScript. My work is also on
+                <a href="https://github.com/Tomato6966">github.com/Tomato6966</a>.
+            </p>
+        </noscript>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
 </html>
